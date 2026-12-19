@@ -8,7 +8,7 @@ import sys
 from config import (
     SCREEN_WIDTH, SCREEN_HEIGHT, FPS, TANK_SIZE,
     MAX_LEVEL, PLAYER_LIVES, INVINCIBLE_TIME,
-    RED, BLUE, BLACK, WHITE, GREEN, YELLOW, GRAY
+    RED, BLUE, BLACK, WHITE, GREEN, YELLOW, GRAY, DARK_GRAY
 )
 from sprites import Tank, BrickWall, SteelWall, Water, Explosion, Bullet, PowerUp, Base
 from level_transition import LevelTransition
@@ -69,6 +69,10 @@ class GameManager:
 
     def _init_level(self):
         """初始化当前关卡"""
+        # 重置铲子状态（须在清空 walls 前还原，避免旧铲子墙残留到新关卡）
+        self._revert_shovel()
+        self.shovel_timer = 0
+
         self.all_sprites.empty()
         self.enemies.empty()
         self.bullets.empty()
@@ -77,10 +81,6 @@ class GameManager:
         self.explosions.empty()
         self.powerups.empty()
         self.bases.empty()
-
-        # 重置铲子状态
-        self._revert_shovel()
-        self.shovel_timer = 0
 
         # 创建玩家（黄色，原版风格）- 出生在老窝左侧
         spawn_col = 8
@@ -195,9 +195,7 @@ class GameManager:
         if not self.enemy_queue:
             return
 
-        enemy_type = self.enemy_queue.pop(0)
-
-        # 找一个未被占用的出生点
+        # 先找一个未被占用的出生点，再取出敌人，避免取出的敌人因无空闲点而丢失
         for sp in self.spawn_points:
             sp_rect = pygame.Rect(sp[0] - 20, sp[1] - 20, TANK_SIZE, TANK_SIZE)
             occupied = False
@@ -206,6 +204,7 @@ class GameManager:
                     occupied = True
                     break
             if not occupied:
+                enemy_type = self.enemy_queue.pop(0)
                 enemy = Tank(sp[0], sp[1], RED, enemy=True, enemy_type=enemy_type)
                 self.all_sprites.add(enemy)
                 self.enemies.add(enemy)
@@ -619,6 +618,8 @@ class GameManager:
         for pu in list(self.powerups):
             pu.kill()
         self.powerups.empty()
+        self.bullets.empty()
+        self.explosions.empty()
         self.walls.empty()
         self.waters.empty()
         self.bases.empty()
