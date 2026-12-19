@@ -110,9 +110,9 @@ class LevelTransition:
         self.finished = False
         
         # 字体
-        self.font_large = pygame.font.SysFont("simhei", 64)
-        self.font_medium = pygame.font.SysFont("simhei", 36)
-        self.font_small = pygame.font.SysFont("simhei", 24)
+        self.font_large = pygame.font.Font(r"C:\Windows\Fonts\simhei.ttf", 64)
+        self.font_medium = pygame.font.Font(r"C:\Windows\Fonts\simhei.ttf", 36)
+        self.font_small = pygame.font.Font(r"C:\Windows\Fonts\simhei.ttf", 24)
 
     def _create_explosion_particles(self):
         """创建开场爆炸粒子"""

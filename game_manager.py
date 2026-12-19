@@ -24,9 +24,9 @@ class GameManager:
         self.clock = pygame.time.Clock()
 
         # 字体
-        self.font_large = pygame.font.SysFont("simhei", 48)
-        self.font_medium = pygame.font.SysFont("simhei", 32)
-        self.font_small = pygame.font.SysFont("simhei", 20)
+        self.font_large = pygame.font.Font(r"C:\Windows\Fonts\simhei.ttf", 48)
+        self.font_medium = pygame.font.Font(r"C:\Windows\Fonts\simhei.ttf", 32)
+        self.font_small = pygame.font.Font(r"C:\Windows\Fonts\simhei.ttf", 20)
 
         # 游戏状态
         self.score = 0

@@ -109,8 +109,8 @@ class MapEditor:
     def __init__(self, screen):
         self.screen = screen
         self.clock = pygame.time.Clock()
-        self.font_small = pygame.font.SysFont("simhei", 18)
-        self.font_medium = pygame.font.SysFont("simhei", 22)
+        self.font_small = pygame.font.Font(r"C:\Windows\Fonts\simhei.ttf", 18)
+        self.font_medium = pygame.font.Font(r"C:\Windows\Fonts\simhei.ttf", 22)
 
         # 加载已有地图或创建默认
         loaded = load_map()
